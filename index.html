@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueWallet</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+        <h1>BLUE<span>WALLET</span></h1>
+        <p class="muted">Your Digital Wallet</p>
+
+        <div id="loginPanel">
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <label>Email or Username</label>
+                <input id="loginUser" required>
+                <label>Password</label>
+                <input id="loginPassword" type="password" required>
+                <button class="primary-btn">Login</button>
+            </form>
+            <p>Don't have an account?
+                <button type="button" id="showRegister" class="link-btn">Register</button>
+            </p>
+        </div>
+
+        <div id="registerPanel" hidden>
+            <h2>Create Account</h2>
+            <form id="registerForm">
+                <label>Full Name</label>
+                <input id="regName" required>
+                <label>Email</label>
+                <input id="regEmail" type="email" required>
+                <label>Username</label>
+                <input id="regUsername" required>
+                <label>Mobile Number</label>
+                <input id="regContact" type="tel">
+                <label>Password</label>
+                <input id="regPassword" type="password" minlength="6" required>
+                <label>Transaction PIN (4–6 digits)</label>
+                <input id="regPin" type="password" inputmode="numeric"
+                       pattern="[0-9]{4,6}" maxlength="6" required>
+                <button class="primary-btn">Create Account</button>
+            </form>
+            <p>Already have an account?
+                <button type="button" id="showLogin" class="link-btn">Login</button>
+            </p>
+        </div>
+        <p id="authMessage" class="message"></p>
+    </div>
+</section>
+
+<div id="walletApp" class="wallet-app" hidden>
+
+    <aside class="sidebar">
+        <div>
+            <h2>BLUE<span>WALLET</span></h2>
+            <p class="muted">Digital Wallet</p>
+        </div>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">🏠 Dashboard</button>
+            <button class="nav-btn" data-page="send">💸 Send Money</button>
+            <button class="nav-btn" data-page="cashin">➕ Cash In</button>
+            <button class="nav-btn" data-page="cashout">💳 Cash Out</button>
+            <button class="nav-btn" data-page="receive">📥 Receive Money</button>
+            <button class="nav-btn" data-page="digitalcard">💳 Digital Card</button>
+            <button class="nav-btn" data-page="profile">👤 My Profile</button>
+            <button class="nav-btn" data-page="security">🔒 Security</button>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">↪ Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p class="muted">Welcome to BlueWallet</p>
+            </div>
+            <div class="user-info">
+                <strong id="headerName">User</strong>
+                <div id="avatar" class="avatar">U</div>
+            </div>
+        </header>
+
+        <section id="dashboard" class="page active">
+            <h2>Welcome, <span id="welcomeName">User</span>!</h2>
+            <div class="balance-card">
+                <p>Available Balance</p>
+                <h1 id="balance">₱0.00</h1>
+                <p>Wallet ID</p>
+                <strong id="walletId">BW-000000</strong>
+                <p id="accountStatus">User Account</p>
+            </div>
+
+            <div class="quick-actions">
+                <button data-go="send">💸<span>Send</span></button>
+                <button data-go="cashin">➕<span>Cash In</span></button>
+                <button data-go="cashout">💳<span>Cash Out</span></button>
+                <button data-go="receive">📥<span>Receive</span></button>
+                <button data-go="digitalcard">💳<span>My Card</span></button>
+            </div>
+
+            <div class="panel">
+                <h3>Recent Transactions</h3>
+                <div id="recentTransactions">No transactions yet.</div>
+            </div>
+        </section>
+
+        <section id="send" class="page">
+            <div class="panel">
+                <h2>Send Money</h2>
+                <form id="sendForm">
+                    <label>Recipient Wallet ID, Email or Username</label>
+                    <div class="input-row">
+                        <input id="recipient" required>
+                        <button type="button" id="lookupBtn" class="secondary-btn">Find</button>
+                    </div>
+                    <div id="recipientResult"></div>
+                    <label>Amount (PHP)</label>
+                    <input type="number" id="sendAmount" min="1" step="0.01" required>
+                    <label>Message</label>
+                    <textarea id="sendMessage"></textarea>
+                    <button class="primary-btn">Continue</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="cashin" class="page">
+            <div class="panel">
+                <h2>Cash In</h2>
+                <form id="cashInForm">
+                    <label>Amount (PHP)</label>
+                    <input type="number" id="cashInAmount" min="1" step="0.01" required>
+                    <label>Method</label>
+                    <select id="cashInMethod" required>
+                        <option value="">Select Method</option>
+                        <option>Bank Transfer (User)</option>
+                        <option>E-Wallet (User)</option>
+                        <option>Over-the-Counter (User)</option>
+                    </select>
+                    <button class="primary-btn">Continue</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="cashout" class="page">
+            <div class="panel">
+                <h2>Cash Out</h2>
+                <form id="cashOutForm">
+                    <label>Amount (PHP)</label>
+                    <input type="number" id="cashOutAmount" min="1" step="0.01" required>
+                    <label>Method</label>
+                    <select id="cashOutMethod" required>
+                        <option value="">Select Method</option>
+                        <option>Bank Transfer (User)</option>
+                        <option>E-Wallet (User)</option>
+                        <option>Over-the-Counter (User)</option>
+                    </select>
+                    <button class="primary-btn">Continue</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="receive" class="page">
+            <div class="panel">
+                <h2>Receive Money</h2>
+                <p>Your Wallet ID</p>
+                <h2 id="receiveWalletId">BW-000000</h2>
+                <p>Your Username</p>
+                <h3 id="receiveUsername">@username</h3>
+                <button id="copyWalletBtn" type="button" class="primary-btn">Copy Wallet ID</button>
+            </div>
+        </section>
+
+        <section id="digitalcard" class="page">
+            <div class="panel">
+                <h2>My Digital Card</h2>
+                <p class="muted">Your BlueWallet virtual card preview.</p>
+
+                <div class="digital-card">
+                    <div class="card-top">
+                        <h2>BLUE<span>WALLET</span></h2>
+                        <span class="chip">▦</span>
+                    </div>
+                    <p class="card-label">VIRTUAL USER CARD</p>
+                    <h2 id="digitalCardNumber" class="card-number">4895 0414 0130 0000</h2>
+                    <div class="card-bottom">
+                        <div>
+                            <small>CARD HOLDER</small>
+                            <h4 id="digitalCardName">USER NAME</h4>
+                        </div>
+                        <div>
+                            <small>EXPIRES</small>
+                            <h4 id="digitalCardExpiry">12/30</h4>
+                        </div>
+                        <div>
+                            <small>CVV</small>
+                            <h4 id="digitalCardCVV">•••</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="card-status" id="digitalCardStatus">● Active User Card</p>
+
+                <div class="card-actions">
+                    <button id="toggleCardNumber" type="button" class="secondary-btn">Show Card Number</button>
+                    <button id="toggleCardCVV" type="button" class="secondary-btn">Show CVV</button>
+                    <button id="copyCardNumber" type="button" class="primary-btn">Copy User Number</button>
+                </div>
+
+                <div class="card-information">
+                    <h3>Card Information</h3>
+                    <p>Card Type: <strong>Virtual User</strong></p>
+                    <p>Card Network: <strong>User</strong></p>
+                    <p>Card Status: <strong>Active User</strong></p>
+                    <p>Linked Wallet: <strong id="cardWalletId">—</strong></p>
+                </div>
+
+                <p class="small-note">This is a fictional school-project card. It cannot be used for real payments.</p>
+            </div>
+        </section>
+
+        <section id="profile" class="page">
+            <div class="panel">
+                <h2>My Profile</h2>
+                <form id="profileForm">
+                    <label>Full Name</label>
+                    <input id="profileName" required>
+                    <label>Email</label>
+                    <input id="profileEmail" type="email" required>
+                    <label>Username</label>
+                    <input id="profileUsername" required>
+                    <label>Mobile Number</label>
+                    <input id="profileContact">
+                    <label>Profile Initials</label>
+                    <input id="profileAvatar" maxlength="3">
+                    <label>Wallet ID</label>
+                    <input id="profileWallet" disabled>
+                    <button class="primary-btn">Save Changes</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="security" class="page">
+            <div class="panel">
+                <h2>Change Transaction PIN</h2>
+                <form id="pinForm">
+                    <label>Current PIN</label>
+                    <input id="oldPin" type="password" inputmode="numeric" required>
+                    <label>New PIN</label>
+                    <input id="newPin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required>
+                    <label>Confirm New PIN</label>
+                    <input id="confirmPin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required>
+                    <button class="primary-btn">Change PIN</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Reset PIN</h2>
+                <form id="resetPinForm">
+                    <label>Account Password</label>
+                    <input id="resetPassword" type="password" required>
+                    <label>New PIN</label>
+                    <input id="resetPin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required>
+                    <label>Confirm New PIN</label>
+                    <input id="resetConfirmPin" type="password" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required>
+                    <button class="primary-btn">Reset PIN</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="reviewModal" class="modal" hidden>
+    <div class="modal-content">
+        <button type="button" id="closeReview" class="modal-close">×</button>
+        <h2>Confirm Transaction</h2>
+        <div id="reviewDetails"></div>
+        <form id="confirmTransactionForm">
+            <label>Enter Transaction PIN</label>
+            <input type="password" id="transactionPin" inputmode="numeric" required>
+            <button id="confirmTransactionBtn" class="primary-btn">Confirm Transaction</button>
+        </form>
+    </div>
+</div>
+
+<div id="receiptModal" class="modal" hidden>
+    <div class="modal-content">
+        <button type="button" id="closeReceipt" class="modal-close">×</button>
+        <h2>Transaction Receipt</h2>
+        <div id="receiptDetails"></div>
+        <button type="button" id="receiptDone" class="primary-btn">Done</button>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="appMessage" class="message"></div>
+
+</body>
+</html>
